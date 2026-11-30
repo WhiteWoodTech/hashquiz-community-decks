@@ -8,8 +8,8 @@ Thank you for your interest in contributing to this project!
 2. Clone your fork:
 
    ```bash
-   git clone https://github.com/WhiteWoodTech/github-repository-template.git
-   cd github-repository-template
+   git clone https://github.com/WhiteWoodTech/hashquiz-community-decks.git
+   cd hashquiz-community-decks
    ```
 
 3. Install dependencies:
