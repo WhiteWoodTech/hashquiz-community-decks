@@ -29,6 +29,10 @@ Create these directories only when the first skill is added.
 1. **Always consult** this file and the relevant `docs/` file before any modification
 2. **Update** documentation when making changes
 3. **Follow** conventions established in each `docs/` file
+4. **Decks only**: the quiz engine is the `hashquiz` npm package (source: WhiteWoodTech/hashquiz), never copy its code here
+5. **Deck layout**: `decks/<github-login>/<slug>/index.hashquiz.md`, every question has exactly 4 choices
+6. **Product spec**: read [`docs/PRDs/community-marketplace.md`](docs/PRDs/community-marketplace.md) before any
+   marketplace work and keep its roadmap in sync with [`docs/TASKS.md`](docs/TASKS.md)
 
 ## Documentation Index
 
@@ -42,7 +46,8 @@ Create these directories only when the first skill is added.
 | [`COMPONENT_REFERENCE.md`](docs/COMPONENT_REFERENCE.md) | Components | Technical reference for UI components |
 | [`FEATURES.md`](docs/FEATURES.md) | Features | Epics, user stories, feature status |
 | [`SCREEN_FLOW.md`](docs/SCREEN_FLOW.md) | Navigation | Screen flows and user journeys |
-| [`TASKS.md`](docs/TASKS.md) | Tasks | Task tracking and backlog |
+| [`TASKS.md`](docs/TASKS.md) | Tasks | Roadmap task tracking |
+| [`community-marketplace.md`](docs/PRDs/community-marketplace.md) | Spec | Marketplace PRD: diagrams, fork flow, roadmap |
 
 ---
 
@@ -105,42 +110,31 @@ Technical implementation guide. Key points:
 
 ### DESIGN_SYSTEM.md
 
-UI/UX design system. Key points:
-
-- **Colors**: primary, secondary, semantic (success/warning/error/info)
-- **Typography**: system fonts, size scale
-- **Spacing**: consistent scale
-- **Accessibility**: WCAG 2.1 AA target
+The UI reuses the HashQuiz themes and components from the `hashquiz` package: nothing is redefined here.
 
 ### COMPONENT_REFERENCE.md
 
-Component documentation. Key points:
-
-- **Structure**: components organized by type
-- **Props**: types and defaults documented
-- **Best practices**: composition, accessibility
+No UI components here: documents the deck file format and points to the engine.
 
 ### FEATURES.md
 
-Feature management. Key points:
-
-- Organization by epics with user stories
-- Format: "As a user, I want to [action] so that [benefit]"
-- Statuses: Done, In Progress, Planned
+Marketplace epics (submission, catalog, fork, creator recognition, feedback) and user stories, with their phase.
 
 ### SCREEN_FLOW.md
 
-Navigation and user flows. Key points:
-
-- Flow diagrams between screens
-- Entry/Exit points for each screen
+Marketplace screens (catalog, deck page, author page, solo play, fork) and user flows.
 
 ### TASKS.md
 
-Project tracking. Key points:
+Roadmap checklist by phase (0 to 3).
 
-- Current sprint, Backlog, Completed
-- Markdown checklist format
+### PRDs/community-marketplace.md
+
+Marketplace spec for `community.hashquiz.dev`. Key points:
+
+- Creator desire map, overview, fork sequence and roadmap as Mermaid diagrams
+- Submission by PR, CI checks (`hashquiz check`, build, author folder), human review
+- Forks are copies carrying `forked_from: <login>/<slug>@<sha>`; decks under CC BY-SA 4.0
 
 ---
 
@@ -223,4 +217,4 @@ Full gitmoji list: [gitmoji.dev](https://gitmoji.dev)
 
 ---
 
-*Last updated: 2026-09-24*
+*Last updated: 2026-11-30*
