@@ -67,7 +67,10 @@ Create these directories only when the first skill is added.
 ### Available Commands
 
 ```bash
-bun install           # Install dependencies
+bun install           # Install dependencies (hashquiz CLI)
+bun run check         # Validate every deck
+bun run dev <deck>    # Local game for one deck
+bun run build         # Static site in dist/
 bun run lint          # Lint markdown and yaml
 bun run lint:md       # Lint markdown only
 bun run lint:md:fix   # Auto-fix markdown

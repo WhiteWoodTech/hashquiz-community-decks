@@ -10,11 +10,12 @@ Roadmap tasks for the community marketplace. Phases and rationale:
 
 ## Phase 1: Catalog without backend
 
-- [ ] Add the `hashquiz` devDependency and `check` / `build` scripts
-- [ ] CI: `hashquiz check`, `hashquiz build`, author folder check
+- [x] Add the `hashquiz` devDependency and `check` / `dev` / `build` scripts
+- [x] CI: `hashquiz check` and `hashquiz build` (`decks.yml`)
+- [ ] CI: author folder check
 - [ ] Deck PR template and "Report a deck" issue template
 - [ ] Content rules in `CONTRIBUTING.md`, CC BY-SA 4.0 license for `decks/`
-- [ ] First example decks
+- [x] First decks: the 8 decks of `maxime-lenne/hashquiz-decks`, in `decks/maxime-lenne/`
 - [ ] Vercel project and `community.hashquiz.dev` domain
 - [ ] Catalog: deck page, author page, "Download" and "Copy CLI command" buttons
 - [ ] Engine: `hashquiz fork <login>/<slug>` command
@@ -36,6 +37,7 @@ Roadmap tasks for the community marketplace. Phases and rationale:
 ## Completed
 
 - [x] Repository and documentation (phase 0)
+- [x] Demo decks imported, deck CI (phase 1)
 
 ---
 

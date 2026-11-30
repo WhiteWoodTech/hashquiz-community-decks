@@ -24,6 +24,7 @@ Detailed guide for technical implementation aspects.
 | Workflow | Trigger | Purpose |
 |----------|---------|---------|
 | `lint.yml` | Push / PR to `develop` and `main` | Markdown, YAML and commit message linting |
+| `decks.yml` | Push / PR to `develop` and `main` | `hashquiz check` on every deck, then `hashquiz build` |
 | `release.yml` | Push to `main` (merged PR), manual | semantic-release (see [Semantic Release](#semantic-release)) |
 | `init.yml` | First push of a repository created from the template | Template cleanup, `main` branch, labels (see [Repository Setup](#repository-setup)) |
 | `setup.yml` | Manual | Apply `.github/settings.yml` with an `ADMIN_TOKEN` secret |
@@ -409,7 +410,9 @@ bun run prepare
 
 ### Markdownlint
 
-Configuration in `.markdownlint.json`:
+Configuration in `.markdownlint.json`. Deck files are Markdown too, so a few rules are relaxed for them: heading
+style (MD003), blank lines around headings (MD022, frontmatter blocks sit right above questions), heading length
+(MD013) and trailing `...` in headings (MD026, fill-in-the-blank questions).
 
 - Line length limits
 - Heading structure
