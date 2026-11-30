@@ -1,138 +1,19 @@
 # Component Reference
 
-Complete technical reference for all components in the project.
+This repository holds decks and tooling only: it has no UI components. The catalog, the host and the player apps
+are shipped by the `hashquiz` npm package (source: [`WhiteWoodTech/hashquiz`](https://github.com/WhiteWoodTech/hashquiz)).
 
-## Table of Contents
+## Deck Format
 
-- [Overview](#overview)
-- [Components](#components)
-- [Usage Guidelines](#usage-guidelines)
-- [Configuration](#configuration)
+The only "component" here is the deck file, `decks/<github-login>/<slug>/index.hashquiz.md`:
 
----
+- a YAML frontmatter (`title`, `description`, `author`, `tags`, `lang`, optional `theme`, `solo`, `forked_from`)
+- one block per question, separated by `---`, with exactly 4 choices
 
-## Overview
-
-This project uses a component-based architecture.
-
-### Naming Convention
-
-- **Component Name** - PascalCase (e.g., `Button`, `UserCard`)
-- **File Name** - Match component name or kebab-case
-- **Props** - camelCase
-
-### File Structure
-
-```
-components/
-├── common/              # Shared components
-│   ├── Button/
-│   │   ├── index.ts
-│   │   ├── Button.tsx
-│   │   ├── Button.test.ts
-│   │   └── Button.styles.ts
-│   └── Card/
-├── features/            # Feature-specific components
-└── layouts/             # Layout components
-```
+Format reference: the [HashQuiz README](https://github.com/WhiteWoodTech/hashquiz) and the demo tutorial
+[`maxime-lenne/hashquiz-decks`](https://github.com/maxime-lenne/hashquiz-decks). Marketplace fields:
+[PRD section 6.3](PRDs/community-marketplace.md#63-deck-metadata).
 
 ---
 
-## Components
-
-### Button
-
-Description of the button component.
-
-| File | Path |
-|------|------|
-| Component | `components/common/Button/Button.tsx` |
-| Styles | `components/common/Button/Button.styles.ts` |
-
-#### Props
-
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| `variant` | `'primary' \| 'secondary'` | `'primary'` | Button style variant |
-| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Button size |
-| `disabled` | `boolean` | `false` | Disabled state |
-
-#### Usage
-
-```tsx
-<Button variant="primary" size="md">
-  Click me
-</Button>
-```
-
----
-
-### Card
-
-Description of the card component.
-
-| File | Path |
-|------|------|
-| Component | `components/common/Card/Card.tsx` |
-| Styles | `components/common/Card/Card.styles.ts` |
-
-#### Props
-
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| `title` | `string` | - | Card title |
-| `children` | `ReactNode` | - | Card content |
-
-#### Usage
-
-```tsx
-<Card title="Example">
-  Card content here
-</Card>
-```
-
----
-
-## Usage Guidelines
-
-### Best Practices
-
-1. **Import from index** - Use barrel exports
-2. **Props validation** - Always define prop types
-3. **Composition** - Prefer composition over inheritance
-4. **Accessibility** - Include ARIA attributes when needed
-
-### Testing
-
-```tsx
-describe('Button', () => {
-  it('renders correctly', () => {
-    // Test implementation
-  });
-});
-```
-
----
-
-## Configuration
-
-### Theme Configuration
-
-```typescript
-// Example theme configuration
-const theme = {
-  colors: {
-    primary: '#2563eb',
-    secondary: '#64748b',
-  },
-  spacing: {
-    sm: '0.5rem',
-    md: '1rem',
-    lg: '1.5rem',
-  },
-};
-```
-
----
-
-*Last updated: [Date]*
+*Last updated: 2026-11-30*

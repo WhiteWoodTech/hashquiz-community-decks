@@ -2,6 +2,30 @@
 
 Thank you for your interest in contributing to this project!
 
+This repository collects decks published by the HashQuiz community for
+[community.hashquiz.dev](https://community.hashquiz.dev). Deck submissions open in phase 1 of the
+[roadmap](docs/PRDs/community-marketplace.md#8-roadmap); until then, contributions to the docs and tooling are
+welcome.
+
+## Submitting a Deck (Phase 1)
+
+1. Add your deck in `decks/<your-github-login>/<slug>/index.hashquiz.md` (kebab-case slug). Only touch your own
+   folder: CI rejects changes to other authors' folders
+2. Fill the frontmatter: `title`, `description`, `author`, `tags`, `lang`
+3. Every question has exactly 4 choices and, ideally, an explanation (`>` block) with a source
+4. Run `bun run check` locally (available in phase 1)
+5. Open a PR against `develop` and complete the deck checklist
+
+### Content Rules
+
+- Decks are published under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/): you must own the
+  content or have the right to share it under this license
+- No personal data, no copyrighted material without permission
+- Cite sources for facts and figures
+- Respectful, inclusive language
+
+A maintainer reviews every deck before it is published, and may remove a deck after a report.
+
 ## Getting Started
 
 1. Fork the repository

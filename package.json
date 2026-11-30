@@ -1,7 +1,7 @@
 {
   "name": "hashquiz-community-decks",
   "version": "0.0.0",
-  "description": "",
+  "description": "Community decks for HashQuiz, the source of the community.hashquiz.dev marketplace",
   "type": "module",
   "main": "index.js",
   "author": "Maxime Lenne",

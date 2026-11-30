@@ -36,34 +36,65 @@
 
 ---
 
-A ready-to-use GitHub repository template with linting, git hooks, automated
-changelog, semantic versioning and automerged dependency updates. A new
-repository created from it configures itself (branches, labels, rules) with
-one workflow run and one command.
+Decks published by the HashQuiz community, the source of the marketplace
+**[community.hashquiz.dev](https://community.hashquiz.dev)**.
 
-## Features
+[HashQuiz](https://github.com/WhiteWoodTech/hashquiz) is a real-time multiplayer quiz (a Kahoot alternative): a deck
+is one Markdown file, `index.hashquiz.md`, played live or solo. On the marketplace, anyone can browse the community
+decks, try them and **fork** the ones they want into their own decks repository.
 
-### Code Quality
+> **Status:** phase 0, the repository and its spec. Decks cannot be submitted yet: see the
+> [roadmap](docs/PRDs/community-marketplace.md#8-roadmap).
 
-- **Bun** - Fast and modern package manager
-- **Husky** - Automated Git hooks
-- **lint-staged** - Incremental linting on staged files
-- **Markdownlint** - Markdown file validation
-- **Yamllint** - YAML file validation
-- **EditorConfig** - Consistent coding styles across editors
+## How It Works
 
-### Commit & Release
+```mermaid
+flowchart LR
+  A[Creator: fork + PR<br/>decks/login/slug/index.hashquiz.md] --> CI[CI: hashquiz check + build<br/>+ author folder check]
+  CI --> R[Maintainer review] --> M[(main)]
+  M -->|deploy| S[community.hashquiz.dev<br/>catalog, deck pages, solo play]
+  S -->|fork: download, CLI or GitHub PR| U[User decks repository<br/>forked_from: login/slug@sha]
+  U --> B[hashquiz build] --> W[User site]
+```
 
-- **Gitmoji** - Commits with emojis (`✨ Add feature`)
-- **Commitlint** - Validates commit messages (gitmoji or conventional)
-- **Changelog** - Auto-generated from commits
-- **Semantic Release** - Automated versioning and GitHub releases
+| Repository | Role |
+|------------|------|
+| [`WhiteWoodTech/hashquiz`](https://github.com/WhiteWoodTech/hashquiz) | Quiz engine and `hashquiz` npm package (CLI `check`, `dev`, `build`) |
+| [`maxime-lenne/hashquiz-decks`](https://github.com/maxime-lenne/hashquiz-decks) | Public demo and tutorial: start your own decks repository from it |
+| `WhiteWoodTech/hashquiz-community-decks` | **This repository**: community decks feeding the marketplace |
 
-### Dependency Management
+## Deck Layout
 
-- **Renovate** - Weekly dependency updates, automerged when CI passes
-  (shared preset [`maxime-lenne/renovate-config`](https://github.com/maxime-lenne/renovate-config))
-- **GitHub vulnerability alerts** - Read by Renovate to open security fixes
+One folder per author (GitHub login), then one per deck:
+
+```text
+decks/
+  <github-login>/
+    <slug>/
+      index.hashquiz.md   # the quiz, every question has exactly 4 choices
+      assets/             # optional images
+```
+
+## Submitting a Deck (Phase 1)
+
+1. Fork this repository and add `decks/<your-login>/<slug>/index.hashquiz.md`
+2. Open a pull request against `develop` and fill in the deck checklist
+3. CI validates the deck (`hashquiz check`, build, your folder only), then a maintainer reviews it
+4. Once merged, the deck is published on [community.hashquiz.dev](https://community.hashquiz.dev)
+
+Details: [`CONTRIBUTING.md`](CONTRIBUTING.md) and the [spec](docs/PRDs/community-marketplace.md#64-submission).
+
+## Forking a Deck
+
+A fork is a copy you own, which keeps a `forked_from: <login>/<slug>@<sha>` field for attribution and upstream
+updates. Planned ways to fork: download the file, `hashquiz fork <login>/<slug>` (phase 1), or one click that opens a
+PR on your repository (phase 2). See the [fork flow](docs/PRDs/community-marketplace.md#65-fork-flow).
+
+## Repository Tooling
+
+This repository is built from
+[`github-repository-template`](https://github.com/WhiteWoodTech/github-repository-template): linting, git hooks,
+gitmoji commits, semantic-release and Renovate.
 
 ## Usage
 
@@ -187,6 +218,9 @@ Details and release notes sections: [`docs/TECHNICAL_GUIDE.md`](docs/TECHNICAL_G
 
 | File | Description |
 |------|-------------|
+| [`docs/PRDs/community-marketplace.md`](docs/PRDs/community-marketplace.md) | Marketplace spec, diagrams and roadmap |
+| [`docs/FEATURES.md`](docs/FEATURES.md) | Epics and user stories |
+| [`docs/TASKS.md`](docs/TASKS.md) | Roadmap tasks |
 | [`AGENTS.md`](AGENTS.md) | AI agent guide and conventions ([agents.md](https://agents.md) standard) |
 | [`docs/CONVENTIONS.md`](docs/CONVENTIONS.md) | Code style and git conventions |
 | [`docs/TECHNICAL_GUIDE.md`](docs/TECHNICAL_GUIDE.md) | Technical implementation details |
@@ -219,7 +253,9 @@ Details and release notes sections: [`docs/TECHNICAL_GUIDE.md`](docs/TECHNICAL_G
 
 ## License
 
-MIT License - see the [LICENSE](LICENSE) file for details.
+- **Decks** (`decks/`): [Creative Commons BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), planned for
+  phase 1: keep the author's credit when you reuse or fork a deck
+- **Tooling** (everything else): MIT License, see the [LICENSE](LICENSE) file
 
 ## Author
 

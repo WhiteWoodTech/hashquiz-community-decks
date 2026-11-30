@@ -3,7 +3,11 @@
 ## Directory Organization
 
 ```text
-github-repository-template/
+hashquiz-community-decks/
+├── decks/                      # Community decks (phase 1, not created yet)
+│   └── <github-login>/<slug>/  # One folder per author, then per deck
+│       ├── index.hashquiz.md   # The quiz
+│       └── assets/             # Optional images
 ├── .claude/                    # Claude Code configuration
 ├── .github/                    # GitHub configuration
 │   ├── workflows/              # CI/CD workflows
@@ -20,6 +24,9 @@ github-repository-template/
 │   └── pull_request_template.md
 ├── .husky/                     # Git hooks (pre-commit, commit-msg, post-checkout)
 ├── docs/                       # Documentation
+│   ├── PRDs/                   # Product specs
+│   │   └── community-marketplace.md  # Marketplace spec, diagrams, roadmap
+│   ├── ADRs/                   # Architecture decision records
 │   ├── PROJECT_STRUCTURE.md    # This file
 │   ├── CONVENTIONS.md          # Code conventions
 │   ├── TECHNICAL_GUIDE.md      # Technical guide
@@ -31,7 +38,7 @@ github-repository-template/
 ├── scripts/                    # Repository automation (Bun)
 │   ├── setup-github.js         # Apply .github/settings.yml
 │   ├── clean-branches.js       # Delete local branches whose PR was merged
-│   └── init-template.js        # Template cleanup (deleted after first run)
+│   └── sync-develop.js         # Rebase develop onto main after a release
 ├── node_modules/               # Dependencies (Bun)
 ├── .gitignore                  # Git ignore rules
 ├── .gitmoji.json               # Gitmoji configuration
@@ -110,7 +117,8 @@ github-repository-template/
 | `COMPONENT_REFERENCE.md` | Component documentation |
 | `FEATURES.md` | Epics and user stories |
 | `SCREEN_FLOW.md` | Navigation flows |
-| `TASKS.md` | Project task tracking |
+| `TASKS.md` | Roadmap task tracking |
+| `PRDs/community-marketplace.md` | Marketplace spec, diagrams and roadmap |
 
 ---
 
@@ -135,4 +143,4 @@ github-repository-template/
 
 ---
 
-*Last updated: 2026-09-18*
+*Last updated: 2026-11-30*
