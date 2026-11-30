@@ -4,7 +4,7 @@
 
 ```text
 hashquiz-community-decks/
-├── decks/                      # Community decks (phase 1, not created yet)
+├── decks/                      # Community decks
 │   └── <github-login>/<slug>/  # One folder per author, then per deck
 │       ├── index.hashquiz.md   # The quiz
 │       └── assets/             # Optional images
@@ -13,6 +13,7 @@ hashquiz-community-decks/
 │   ├── workflows/              # CI/CD workflows
 │   │   ├── lint.yml            # Markdown, YAML and commit linting
 │   │   ├── release.yml         # semantic-release on merge into main
+│   │   ├── decks.yml           # hashquiz check + build of every deck
 │   │   ├── init.yml            # One-shot bootstrap of a new repository
 │   │   └── setup.yml           # Apply settings.yml with an admin token
 │   ├── ISSUE_TEMPLATE/         # Issue templates

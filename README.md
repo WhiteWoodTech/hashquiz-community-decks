@@ -43,8 +43,28 @@ Decks published by the HashQuiz community, the source of the marketplace
 is one Markdown file, `index.hashquiz.md`, played live or solo. On the marketplace, anyone can browse the community
 decks, try them and **fork** the ones they want into their own decks repository.
 
-> **Status:** phase 0, the repository and its spec. Decks cannot be submitted yet: see the
-> [roadmap](docs/PRDs/community-marketplace.md#8-roadmap).
+> **Status:** phase 1 in progress. The 8 decks of the demo repository are here, validated and built by CI; the
+> catalog site and the fork tooling are next: see the [roadmap](docs/PRDs/community-marketplace.md#8-roadmap).
+
+## Decks
+
+| Deck | Author | Questions | Solo |
+|------|--------|-----------|------|
+| [`ai-dev`](decks/maxime-lenne/ai-dev/index.hashquiz.md) | maxime-lenne | 24 | No |
+| [`culture-geek`](decks/maxime-lenne/culture-geek/index.hashquiz.md) | maxime-lenne | 10 | Yes |
+| [`genai-introduction`](decks/maxime-lenne/genai-introduction/index.hashquiz.md) | maxime-lenne | 10 | Yes |
+| [`histoire-tech`](decks/maxime-lenne/histoire-tech/index.hashquiz.md) | maxime-lenne | 10 | Yes |
+| [`open-space-tech`](decks/maxime-lenne/open-space-tech/index.hashquiz.md) | maxime-lenne | 15 | Yes |
+| [`retrogaming`](decks/maxime-lenne/retrogaming/index.hashquiz.md) | maxime-lenne | 10 | Yes |
+| [`tech-fundamentals`](decks/maxime-lenne/tech-fundamentals/index.hashquiz.md) | maxime-lenne | 34 | Yes |
+| [`web-annees-2000`](decks/maxime-lenne/web-annees-2000/index.hashquiz.md) | maxime-lenne | 10 | Yes |
+
+```bash
+bun install
+bun run check                                     # validate every deck
+bun run dev decks/maxime-lenne/retrogaming/index.hashquiz.md   # local game
+bun run build                                     # static site in dist/
+```
 
 ## How It Works
 

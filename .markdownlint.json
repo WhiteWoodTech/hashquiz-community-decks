@@ -1,13 +1,27 @@
 {
   "default": true,
+  "MD003": false,
   "MD013": {
     "line_length": 120,
     "code_blocks": false,
-    "tables": false
+    "tables": false,
+    "headings": false
+  },
+  "MD022": {
+    "lines_above": -1,
+    "lines_below": -1
+  },
+  "MD026": {
+    "punctuation": ",;:!"
   },
   "MD024": false,
   "MD033": {
-    "allowed_elements": ["details", "summary", "img", "br"]
+    "allowed_elements": [
+      "details",
+      "summary",
+      "img",
+      "br"
+    ]
   },
   "MD036": false,
   "MD040": false,
