@@ -110,6 +110,24 @@ A fork is a copy you own, which keeps a `forked_from: <login>/<slug>@<sha>` fiel
 updates. Planned ways to fork: download the file, `hashquiz fork <login>/<slug>` (phase 1), or one click that opens a
 PR on your repository (phase 2). See the [fork flow](docs/PRDs/community-marketplace.md#65-fork-flow).
 
+## Deployment (Vercel)
+
+[`vercel.json`](vercel.json) builds the site with `bun run build` into `dist/` (no framework preset) and serves
+`/host` as the host dashboard. Set these variables in the Vercel project (Production and Preview):
+
+| Variable | Value | Effect |
+|----------|-------|--------|
+| `HASHQUIZ_SITE_URL` | `https://community.hashquiz.dev` | Canonical links, share image, `sitemap.xml` |
+| `HASHQUIZ_LANG` | `fr` | Language of the pages (the current decks are in French) |
+| `HASHQUIZ_CATALOG` | `true` | Public catalog pages: `/quiz/`, `/quiz/<login>/<slug>/`, `/quiz/tag/<tag>/` |
+| `HASHQUIZ_INDEXABLE` | `true` | Lets search engines index the public pages |
+| `HASHQUIZ_TRANSPORT` | `supabase` | Optional: live multiplayer games (solo play works without it) |
+| `HASHQUIZ_SUPABASE_URL` | Supabase project URL | With `HASHQUIZ_TRANSPORT` |
+| `HASHQUIZ_SUPABASE_ANON_KEY` | Supabase anon public key | With `HASHQUIZ_TRANSPORT` |
+
+No catalog page shows a question or an answer. Then add the `community.hashquiz.dev` domain to the project.
+Details: [hashquiz package docs](https://github.com/WhiteWoodTech/hashquiz/blob/develop/docs/PACKAGE.md).
+
 ## Repository Tooling
 
 This repository is built from

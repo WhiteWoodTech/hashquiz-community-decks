@@ -16,7 +16,8 @@ Roadmap tasks for the community marketplace. Phases and rationale:
 - [ ] Deck PR template and "Report a deck" issue template
 - [ ] Content rules in `CONTRIBUTING.md`, CC BY-SA 4.0 license for `decks/`
 - [x] First decks: the 8 decks of `maxime-lenne/hashquiz-decks`, in `decks/maxime-lenne/`
-- [ ] Vercel project and `community.hashquiz.dev` domain
+- [x] `vercel.json` (build command, `dist/` output, `/host` rewrites)
+- [ ] Vercel project variables and `community.hashquiz.dev` domain
 - [ ] Catalog: deck page, author page, "Download" and "Copy CLI command" buttons
 - [ ] Engine: `hashquiz fork <login>/<slug>` command
 - [ ] Engine: stable deck ids and marketplace frontmatter fields (`lang`, `license`, `forked_from`)
