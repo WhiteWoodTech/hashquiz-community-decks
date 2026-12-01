@@ -121,11 +121,12 @@ PR on your repository (phase 2). See the [fork flow](docs/PRDs/community-marketp
 | `HASHQUIZ_LANG` | `fr` | Language of the pages (the current decks are in French) |
 | `HASHQUIZ_CATALOG` | `true` | Public catalog pages: `/quiz/`, `/quiz/<login>/<slug>/`, `/quiz/tag/<tag>/` |
 | `HASHQUIZ_INDEXABLE` | `true` | Lets search engines index the public pages |
-| `HASHQUIZ_TRANSPORT` | `supabase` | Optional: live multiplayer games (solo play works without it) |
+| `HASHQUIZ_TRANSPORT` | `supabase` | Required: live games and solo play (without it, the home page only shows the join form) |
 | `HASHQUIZ_SUPABASE_URL` | Supabase project URL | With `HASHQUIZ_TRANSPORT` |
 | `HASHQUIZ_SUPABASE_ANON_KEY` | Supabase anon public key | With `HASHQUIZ_TRANSPORT` |
 
-No catalog page shows a question or an answer. Then add the `community.hashquiz.dev` domain to the project.
+The catalog lives at `/quiz/`; `/` is the player home (join form and, with Supabase, the solo decks). No catalog
+page shows a question or an answer. Then add the `community.hashquiz.dev` domain to the project.
 Details: [hashquiz package docs](https://github.com/WhiteWoodTech/hashquiz/blob/develop/docs/PACKAGE.md).
 
 ## Repository Tooling
