@@ -125,8 +125,9 @@ PR on your repository (phase 2). See the [fork flow](docs/PRDs/community-marketp
 | `HASHQUIZ_SUPABASE_URL` | Supabase project URL | With `HASHQUIZ_TRANSPORT` |
 | `HASHQUIZ_SUPABASE_ANON_KEY` | Supabase anon public key | With `HASHQUIZ_TRANSPORT` |
 
-The catalog lives at `/quiz/`; `/` is the player home (join form and, with Supabase, the solo decks). No catalog
-page shows a question or an answer. Then add the `community.hashquiz.dev` domain to the project.
+The catalog lives at `/quiz/`; `/` is the player home (join form and, with Supabase, the solo decks), and each
+solo deck plays at `/solo/<login>/<slug>` (e.g. `/solo/maxime-lenne/retrogaming`). No catalog page shows a question
+or an answer. Then add the `community.hashquiz.dev` domain to the project.
 Details: [hashquiz package docs](https://github.com/WhiteWoodTech/hashquiz/blob/develop/docs/PACKAGE.md).
 
 ## Repository Tooling
