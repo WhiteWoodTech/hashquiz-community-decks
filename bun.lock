@@ -12,7 +12,7 @@
         "@semantic-release/release-notes-generator": "^14.1.1",
         "conventional-changelog-conventionalcommits": "^9.3.1",
         "gitmoji-cli": "^9.7.0",
-        "hashquiz": "^1.0.0-beta.11",
+        "hashquiz": "^1.0.0-beta.12",
         "husky": "^9.1.7",
         "lint-staged": "^17.5.1",
         "markdownlint-cli": "^0.49.1",
@@ -407,7 +407,7 @@
 
     "has-flag": ["has-flag@4.0.0", "", {}, "sha512-EykJT/Q1KjTWctppgIAgfSO0tKVuZUjhgMr17kqTumMl6Afv3EISleU7qZUzoXDFTAHTDC4NOoG/ZxU3EvlMPQ=="],
 
-    "hashquiz": ["hashquiz@1.0.0-beta.11", "", { "bin": { "hashquiz": "bin/hashquiz.js" } }, "sha512-j+gsK6dzLiHetRqp64V2YrsWyl9Kq2Ch1qaumrFyExqVq9BrZMvXL5AGPB4ayJP5CLgLyFlRvZHohYwlEtcSJA=="],
+    "hashquiz": ["hashquiz@1.0.0-beta.12", "", { "bin": { "hashquiz": "bin/hashquiz.js" } }, "sha512-PHMkwYheJglkp9C9tyj2iNpP0IPMFMrnfCXg2q1I4TNnjXlzveJX8XOPgTmJ154N0+jb16+pcOIYu4aD/ISncA=="],
 
     "highlight.js": ["highlight.js@10.7.3", "", {}, "sha512-tzcUFauisWKNHaRkN4Wjl/ZA07gENAjFl3J/c480dprkGTg5EQstgaNFqBfUqCq54kZRIEcreTsAgF/m2quD7A=="],
 
