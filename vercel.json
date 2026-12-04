@@ -13,6 +13,10 @@
       "destination": "/host/$1"
     },
     {
+      "source": "/solo/(.*)",
+      "destination": "/index.html"
+    },
+    {
       "source": "/((?!host/|host$).*)",
       "destination": "/$1"
     }
