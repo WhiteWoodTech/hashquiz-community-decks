@@ -361,8 +361,20 @@ commit, so `develop` no longer contains `main`'s tip and the next
 
 `develop` allows force pushes for that reason (GitHub applies the no-force-push
 rule to admins too). On conflict the step fails: run `bun run sync:develop`
-locally and resolve the rebase. See the README for the local commands
-(`git reset --hard origin/develop`, `git rebase origin/develop`).
+locally and resolve the rebase.
+
+On your machine after a release:
+
+```bash
+# develop never holds local commits: align it on the remote
+git switch develop
+git fetch origin
+git reset --hard origin/develop
+
+# branch in progress: replay it on the new develop
+git switch feature/my-branch
+git rebase origin/develop
+```
 
 `conventional-changelog-conventionalcommits` must stay on `^9`: v10 requires
 `conventional-changelog-writer@9`, not yet used by
