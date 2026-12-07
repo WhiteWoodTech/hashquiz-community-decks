@@ -13,6 +13,14 @@
       "destination": "/host/$1"
     },
     {
+      "source": "/quiz/(.*)",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/tags/(.*)",
+      "destination": "/index.html"
+    },
+    {
       "source": "/solo/(.*)",
       "destination": "/index.html"
     },

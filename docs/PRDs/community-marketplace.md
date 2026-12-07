@@ -120,7 +120,7 @@ flowchart LR
   end
   subgraph Site["community.hashquiz.dev (Vercel)"]
     J[decks.json]
-    H[Catalog + deck pages<br/>+ solo play /solo/login/slug]
+    H[Catalog + deck pages<br/>+ solo play /quiz/login/slug]
   end
   subgraph Conso["A third-party decks repository"]
     D[decks/: own decks<br/>+ forked decks]
@@ -214,7 +214,7 @@ Rules:
 | Method | Works today | Notes |
 |--------|-------------|-------|
 | Import at build time (`git clone --depth 1 --branch <tag>` into `decks/community/`) | Yes | Pinned version, the consumer chooses when to update |
-| Link or iframe to a deck (`/solo/<login>/<slug>`) | Yes | No build on the consumer side, ideal for blogs and courses |
+| Link or iframe to a deck (`/quiz/<login>/<slug>`) | Yes | No build on the consumer side, ideal for blogs and courses |
 | Runtime fetch of the remote `decks.json` | No | Needs an engine option (e.g. `HASHQUIZ_EXTRA_DECKS_URLS`) and a CORS header on the site |
 
 ## 7. Licensing and moderation
