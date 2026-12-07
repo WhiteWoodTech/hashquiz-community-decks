@@ -119,15 +119,15 @@ PR on your repository (phase 2). See the [fork flow](docs/PRDs/community-marketp
 |----------|-------|--------|
 | `HASHQUIZ_SITE_URL` | `https://community.hashquiz.dev` | Canonical links, share image, `sitemap.xml` |
 | `HASHQUIZ_LANG` | `fr` | Language of the pages (the current decks are in French) |
-| `HASHQUIZ_CATALOG` | `true` | Public catalog pages: `/quiz/`, `/quiz/<login>/<slug>/`, `/quiz/tag/<tag>/` |
-| `HASHQUIZ_INDEXABLE` | `true` | Lets search engines index the public pages |
+| `HASHQUIZ_INDEXABLE` | `true` | Lets search engines index the home, `/quiz`, the quiz pages and `/tags` |
+| `HASHQUIZ_HOST_INDEXABLE` | `true` (optional) | Lets search engines index the host pages `/host/` and `/host/tag/<tag>` |
 | `HASHQUIZ_TRANSPORT` | `supabase` | Required: live games and solo play (without it, the home page only shows the join form) |
 | `HASHQUIZ_SUPABASE_URL` | Supabase project URL | With `HASHQUIZ_TRANSPORT` |
 | `HASHQUIZ_SUPABASE_ANON_KEY` | Supabase anon public key | With `HASHQUIZ_TRANSPORT` |
 
-The catalog lives at `/quiz/`; `/` is the player home (join form and, with Supabase, the solo decks), and each
-solo deck plays at `/solo/<login>/<slug>` (e.g. `/solo/maxime-lenne/retrogaming`). No catalog page shows a question
-or an answer. Then add the `community.hashquiz.dev` domain to the project.
+`/quiz` lists every deck and `/` the solo decks with the most used tags; each deck has its page at
+`/quiz/<login>/<slug>` (e.g. `/quiz/maxime-lenne/retrogaming`), solo mode by default, and `/tags/<tag>` groups the
+decks of a tag. No page shows a question or an answer. Then add the `community.hashquiz.dev` domain to the project.
 Details: [hashquiz package docs](https://github.com/WhiteWoodTech/hashquiz/blob/develop/docs/PACKAGE.md).
 
 ## Repository Tooling

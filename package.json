@@ -35,7 +35,7 @@
     "@semantic-release/release-notes-generator": "^14.1.1",
     "conventional-changelog-conventionalcommits": "^9.3.1",
     "gitmoji-cli": "^9.7.0",
-    "hashquiz": "^1.0.0-beta.13",
+    "hashquiz": "^1.0.0-beta.15",
     "husky": "^9.1.7",
     "lint-staged": "^17.5.1",
     "markdownlint-cli": "^0.49.1",

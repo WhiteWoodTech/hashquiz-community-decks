@@ -42,7 +42,7 @@ flowchart LR
 
 ### Solo Play
 
-- **Purpose** - Try a `solo: true` deck before reusing it (player app `/solo/<login>/<slug>`)
+- **Purpose** - Try a `solo: true` deck before reusing it (player app `/quiz/<login>/<slug>`)
 - **Entry Points** - Deck page
 - **Exit Points** - Back to the deck page
 
